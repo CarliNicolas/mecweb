@@ -71,6 +71,26 @@ const FALLBACK_KEYWORDS: Record<string, string[]> = {
   ],
 };
 
+// Título y descripción para Google, según las búsquedas reales de Search Console.
+// No cambian lo que se ve en la página: ese texto sigue saliendo del admin.
+const SEO_META: Record<string, { title: string; description: string }> = {
+  "enfriadores-evaporativos": {
+    title: "Enfriadores Evaporativos Industriales, fábrica argentina | MEC",
+    description:
+      "Fabricamos enfriadores evaporativos industriales en Mendoza para naves, galpones, bodegas y granjas. Hasta 80% menos consumo eléctrico. Pedí tu cotización.",
+  },
+  "ventilacion-industrial": {
+    title: "Ventiladores y Extractores Industriales Trifásicos | MEC",
+    description:
+      "Ventiladores axiales y centrífugos, extractores industriales trifásicos y monofásicos, y cortinas de aire. Proyectos de ventilación a medida. Pedí tu cotización.",
+  },
+  "calefactores-radiantes": {
+    title: "Calefactores y Tubos Radiantes Industriales PIROMEC | MEC",
+    description:
+      "Tubos radiantes PIROMEC para naves industriales, talleres y depósitos de techo alto. Calefaccioná solo los sectores en uso. Pedí tu cotización.",
+  },
+};
+
 function toDetailProduct(p: ProductData): DetailProduct {
   return {
     title: p.title || "",
@@ -109,14 +129,18 @@ export async function generateMetadata({
 
   if (!product) return {};
 
+  const seo = SEO_META[slug];
+  const title = seo?.title ?? `${product.title} | MEC S.A.`;
+  const description = seo?.description ?? product.description;
+
   return {
-    title: product.title,
-    description: product.description,
+    title: { absolute: title },
+    description,
     keywords: FALLBACK_KEYWORDS[slug] ?? [],
     alternates: { canonical: `/productos/${slug}` },
     openGraph: {
-      title: `${product.title} | MEC S.A.`,
-      description: product.description,
+      title,
+      description,
       images: [{ url: product.image, alt: product.title }],
     },
   };

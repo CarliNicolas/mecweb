@@ -62,6 +62,16 @@ const nextConfig = {
         destination: "https://www.mecsa.com.ar/:path*",
         permanent: true,
       },
+      // http:// se indexaba como una página aparte: siempre a la versión segura
+      {
+        source: "/:path*",
+        has: [
+          { type: "host", value: "www.mecsa.com.ar" },
+          { type: "header", key: "x-forwarded-proto", value: "http" },
+        ],
+        destination: "https://www.mecsa.com.ar/:path*",
+        permanent: true,
+      },
     ];
   },
   images: {
