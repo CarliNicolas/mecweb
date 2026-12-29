@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { FadeIn, StaggerChildren, StaggerItem } from "@/components/ScrollAnimations";
 import { Check, ChevronRight, X } from "lucide-react";
@@ -26,12 +26,14 @@ interface ProductDetailClientProps {
   product: Product;
   slug: string;
   allProducts: Record<string, Product>;
+  faq?: ReactNode;
 }
 
 export default function ProductDetailClient({
   product,
   slug,
   allProducts,
+  faq,
 }: ProductDetailClientProps) {
   const t = useTranslations("common");
   const { content } = useSiteContent();
@@ -148,6 +150,8 @@ export default function ProductDetailClient({
           </div>
         </div>
       </section>
+
+      {faq}
 
       {/* Gallery Section */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">

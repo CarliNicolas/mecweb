@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import ProductDetailClient from "./ProductDetailClient";
+import ProductFaq from "./ProductFaq";
 import { notFound } from "next/navigation";
 import { getSiteContent } from "@/lib/site-content-server";
 import type { ProductModel } from "@/context/SiteContentContext";
@@ -160,7 +161,12 @@ export default async function ProductPage({
   return (
     <main className="min-h-screen">
       <Header />
-      <ProductDetailClient product={product} slug={slug} allProducts={products} />
+      <ProductDetailClient
+        product={product}
+        slug={slug}
+        allProducts={products}
+        faq={slug === "enfriadores-evaporativos" ? <ProductFaq /> : null}
+      />
       <Footer />
       <WhatsAppButton />
     </main>
